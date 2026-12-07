@@ -37,4 +37,111 @@
     return true;
 }
 
+function validarCPF(){
+    const cpf=document.getElementById("cpf").value;
+    const mensagemErro= document.getElementById("erro-cpf");
 
+    const numeros = cpf.replace(/\ D/g, "");
+
+    if (numeros ==="") {
+        mensagemErro.textContent = "O CPF é obrigatório.";
+        return false;
+    }
+
+    if (numeros.length !== 11) {
+        mensagemErro.textContent = "O CPF deve possuir 11 digitos";
+        return false;
+    }
+
+    if (/^(\d)\1{10}$/.test(numeros)) {
+        mensagemErro.textContent = "Informe um CPF válido.";
+        return false;
+    }
+
+    let soma = 0;
+    for (let i = 0; i < 9; i++) {
+        soma += Number(numeros[i]) * (10 - i);
+    }
+
+    let resto = (soma * 10) % 11;
+    let primeiroDigito = resto === 10 ? 0 : resto;
+
+    if (primeiroDigito !== Number(numeros[9])) {
+        mensagemErro.textContent = "CPF inválido.";
+        return false;
+    }
+
+     soma = 0;
+
+    for (let i = 0; i < 10; i++) {
+        soma += Number(numeros[i]) * (11 - i);
+    }
+
+    resto = (soma * 10) % 11;
+    let segundoDigito = resto === 10 ? 0 : resto;
+
+    if (segundoDigito !== Number(numeros[10])) {
+        mensagemErro.textContent = "CPF inválido.";
+        return false;
+    }
+
+    mensagemErro.textContent = "";
+    return true;
+
+}
+
+function validarDataNascimento() {
+    const data = document.getElementById("dataNascimento").value;
+    const mensagemErro = document.getElementById("erro-data");
+
+    
+    if (data === "") {
+        mensagemErro.textContent = "A data de nascimento é obrigatória.";
+        return false;
+    }
+const [ano, mes, dia] = data.split("-").map(Number);
+
+const nascimento = new Date(ano, mes - 1, dia);
+
+    if (
+        nascimento.getFullYear() !== ano ||
+        nascimento.getMonth() !== mes - 1 ||
+        nascimento.getDate() !== dia
+    ) {
+        mensagemErro.textContent = "Informe uma data válida.";
+        return false;
+    }
+ const hoje = new Date();
+
+    hoje.setHours(0, 0, 0, 0);
+
+   
+    if (nascimento > hoje) {
+        mensagemErro.textContent = "A data não pode ser futura.";
+        return false;
+    }
+
+    mensagemErro.textContent = "";
+    return true;
+
+}
+
+const formulario = document.getElementById("formulario");
+
+formulario.addEventListener("submit", function(event) {
+
+     event.preventDefault();
+
+      const telefoneValido = validarTelefone();
+    const cpfValido = validarCPF();
+    const dataValida = validarDataNascimento();
+
+     if (
+        telefoneValido &&
+        cpfValido &&
+        dataValida
+    ) {
+        alert("Formulário validado com sucesso!");
+    }
+
+});
