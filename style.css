@@ -85,3 +85,33 @@ button[type="submit"] {
 button:hover {
     opacity: 0.85;
 }
+
+main.container {
+    display: flex;
+    width: 90%;
+    max-width: 1100px;
+    min-height: 650px;
+    padding: 0;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.area-formulario {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px;
+}
+
+.area-formulario form {
+    width: 100%;
+    max-width: 450px;
+}
+
+.painel-azul {
+    flex: 0 0 42%;
+    background-color: #2455d6;
+}
