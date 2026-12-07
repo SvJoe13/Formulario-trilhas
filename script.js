@@ -130,14 +130,16 @@ const formulario = document.getElementById("formulario");
 
 formulario.addEventListener("submit", function(event) {
 
-     event.preventDefault();
+    event.preventDefault();
 
-      const telefoneValido = validarTelefone();
+    const telefoneValido = validarTelefone();
+    const emailValido = validarEmail();
     const cpfValido = validarCPF();
     const dataValida = validarDataNascimento();
 
-     if (
+    if (
         telefoneValido &&
+        emailValido &&
         cpfValido &&
         dataValida
     ) {
@@ -145,7 +147,6 @@ formulario.addEventListener("submit", function(event) {
     }
 
 });
-
 function validarEmail() {
     const email = document.getElementById("email").value.trim();
     const mensagemErro = document.getElementById("erro-email");
