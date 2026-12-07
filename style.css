@@ -171,3 +171,13 @@ main.container {
     }
 }
 
+.campo-invalido {
+    border: 1px solid #d62828 !important;
+    box-shadow: 0 0 4px rgba(214, 40, 40, 0.2);
+}
+
+.campo-valido {
+    border: 1px solid #198754 !important;
+    box-shadow: 0 0 4px rgba(25, 135, 84, 0.2);
+}
+
