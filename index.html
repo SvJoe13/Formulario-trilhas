@@ -21,6 +21,12 @@
 
         <form id="formulario">
 
+            <div class="campo">
+    <label for="nome">Nome completo</label>
+    <input type="text" id="nome" name="nome">
+    <span id="erro-nome" class="mensagem-erro"></span>
+</div>
+
             <!-- Telefone -->
             <div class="campo">
                 <label for="telefone">Telefone</label>
@@ -48,6 +54,28 @@
                 <input type="date" id="dataNascimento" name="dataNascimento">
                 <span id="erro-data" class="mensagem-erro"></span>
             </div>
+            
+            <div class="campo">
+    <label for="sexo">Sexo</label>
+    <select id="sexo" name="sexo">
+        <option value="">Selecione uma opção</option>
+        <option value="feminino">Feminino</option>
+        <option value="masculino">Masculino</option>
+        <option value="outro">Outro</option>
+        <option value="nao-informar">Prefiro não informar</option>
+    </select>
+    <span id="erro-sexo" class="mensagem-erro"></span>
+</div>
+
+
+<div class="campo termos">
+    <label>
+        <input type="checkbox" id="termos" name="termos">
+        Li e aceito os termos de inscrição.
+    </label>
+    <span id="erro-termos" class="mensagem-erro"></span>
+</div>
+
 
             <button type="button">Cancelar</button>
             <button type="submit">Realizar inscrição</button>
