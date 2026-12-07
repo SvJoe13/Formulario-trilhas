@@ -146,26 +146,35 @@ formulario.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
+    const nomeValido = validarNome();
     const telefoneValido = validarTelefone();
     const emailValido = validarEmail();
     const cpfValido = validarCPF();
     const dataValida = validarDataNascimento();
+    const sexoValido = validarSexo();
+    const termosValidos = validarTermos();
 
+    atualizarEstiloCampo("nome", nomeValido);
     atualizarEstiloCampo("telefone", telefoneValido);
-atualizarEstiloCampo("email", emailValido);
-atualizarEstiloCampo("cpf", cpfValido);
-atualizarEstiloCampo("dataNascimento", dataValida);
+    atualizarEstiloCampo("email", emailValido);
+    atualizarEstiloCampo("cpf", cpfValido);
+    atualizarEstiloCampo("dataNascimento", dataValida);
+    atualizarEstiloCampo("sexo", sexoValido);
 
     if (
+        nomeValido &&
         telefoneValido &&
         emailValido &&
         cpfValido &&
-        dataValida
+        dataValida &&
+        sexoValido &&
+        termosValidos
     ) {
         alert("Formulário validado com sucesso!");
     }
 
 });
+
 function validarEmail() {
     const email = document.getElementById("email").value.trim();
     const mensagemErro = document.getElementById("erro-email");
@@ -186,24 +195,58 @@ function validarEmail() {
     return true;
 }
 
-function validarEmail() {
-    const email = document.getElementById("email").value.trim();
-    const mensagemErro = document.getElementById("erro-email");
+function validarNome() {
+    const nome = document.getElementById("nome").value.trim();
+    const mensagemErro = document.getElementById("erro-nome");
 
-    if (email === "") {
-        mensagemErro.textContent = "O e-mail é obrigatório.";
+    if (nome === "") {
+        mensagemErro.textContent = "O nome completo é obrigatório.";
         return false;
     }
 
-    const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!formatoEmail.test(email)) {
-        mensagemErro.textContent = "Informe um e-mail válido.";
+    if (nome.length < 3) {
+        mensagemErro.textContent = "Digite um nome com pelo menos 3 caracteres.";
         return false;
     }
 
     mensagemErro.textContent = "";
     return true;
+}
+
+function validarSexo() {
+    const sexo = document.getElementById("sexo").value;
+    const mensagemErro = document.getElementById("erro-sexo");
+
+    if (sexo === "") {
+        mensagemErro.textContent = "Selecione uma opção.";
+        return false;
+    }
+
+    mensagemErro.textContent = "";
+    return true;
+}
+
+function validarTermos() {
+    const termos = document.getElementById("termos").checked;
+    const mensagemErro = document.getElementById("erro-termos");
+
+    if (!termos) {
+        mensagemErro.textContent = "Você precisa aceitar os termos de inscrição.";
+        return false;
+    }
+
+    mensagemErro.textContent = "";
+    return true;
+}
+
+const campoTermos = document.getElementById("termos");
+
+campoTermos.classList.remove("campo-invalido", "campo-valido");
+
+if (termosValidos) {
+    campoTermos.classList.add("campo-valido");
+} else {
+    campoTermos.classList.add("campo-invalido");
 }
 
 const campoTelefone = document.getElementById("telefone");
