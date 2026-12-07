@@ -115,3 +115,47 @@ main.container {
     flex: 0 0 42%;
     background-color: #2455d6;
 }
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px 0;
+        align-items: flex-start;
+    }
+
+    main.container {
+        flex-direction: column;
+        width: 95%;
+        min-height: auto;
+    }
+
+    .area-formulario {
+        padding: 30px 20px;
+    }
+
+    .painel-azul {
+        flex: none;
+        width: 100%;
+        min-height: 180px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .area-formulario {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
