@@ -41,7 +41,7 @@ function validarCPF(){
     const cpf=document.getElementById("cpf").value;
     const mensagemErro= document.getElementById("erro-cpf");
 
-    const numeros = cpf.replace(/\ D/g, "");
+    const numeros = cpf.replace(/\D/g, "");
 
     if (numeros ==="") {
         mensagemErro.textContent = "O CPF é obrigatório.";
