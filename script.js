@@ -128,6 +128,20 @@ const nascimento = new Date(ano, mes - 1, dia);
 
 const formulario = document.getElementById("formulario");
 
+
+function atualizarEstiloCampo(idCampo, valido) {
+    const campo = document.getElementById(idCampo);
+
+    campo.classList.remove("campo-invalido", "campo-valido");
+
+    if (valido) {
+        campo.classList.add("campo-valido");
+    } else {
+        campo.classList.add("campo-invalido");
+    }
+}
+
+
 formulario.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -136,6 +150,11 @@ formulario.addEventListener("submit", function(event) {
     const emailValido = validarEmail();
     const cpfValido = validarCPF();
     const dataValida = validarDataNascimento();
+
+    atualizarEstiloCampo("telefone", telefoneValido);
+atualizarEstiloCampo("email", emailValido);
+atualizarEstiloCampo("cpf", cpfValido);
+atualizarEstiloCampo("dataNascimento", dataValida);
 
     if (
         telefoneValido &&
@@ -194,16 +213,20 @@ const campoData = document.getElementById("dataNascimento");
 
 campoTelefone.addEventListener("input", function() {
     document.getElementById("erro-telefone").textContent = "";
+    campoTelefone.classList.remove("campo-invalido", "campo-valido");
 });
 
 campoEmail.addEventListener("input", function() {
     document.getElementById("erro-email").textContent = "";
+    campoEmail.classList.remove("campo-invalido", "campo-valido");
 });
 
 campoCPF.addEventListener("input", function() {
     document.getElementById("erro-cpf").textContent = "";
+    campoCPF.classList.remove("campo-invalido", "campo-valido");
 });
 
 campoData.addEventListener("input", function() {
     document.getElementById("erro-data").textContent = "";
+    campoData.classList.remove("campo-invalido", "campo-valido");
 });
