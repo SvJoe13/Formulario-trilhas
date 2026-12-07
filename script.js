@@ -145,3 +145,34 @@ formulario.addEventListener("submit", function(event) {
     }
 
 });
+
+function validarEmail() {
+    const email = document.getElementById("email").value.trim();
+    const mensagemErro = document.getElementById("erro-email");
+
+    if (email === "") {
+        mensagemErro.textContent = "O e-mail é obrigatório.";
+        return false;
+    }
+
+    const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!formatoEmail.test(email)) {
+        mensagemErro.textContent = "Informe um e-mail válido.";
+        return false;
+    }
+
+    mensagemErro.textContent = "";
+    return true;
+}
+
+const emailValido = validarEmail();
+
+if (
+    telefoneValido &&
+    emailValido &&
+    cpfValido &&
+    dataValida
+) {
+    alert("Formulário validado com sucesso!");
+}
