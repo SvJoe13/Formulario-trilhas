@@ -186,3 +186,24 @@ function validarEmail() {
     mensagemErro.textContent = "";
     return true;
 }
+
+const campoTelefone = document.getElementById("telefone");
+const campoEmail = document.getElementById("email");
+const campoCPF = document.getElementById("cpf");
+const campoData = document.getElementById("dataNascimento");
+
+campoTelefone.addEventListener("input", function() {
+    document.getElementById("erro-telefone").textContent = "";
+});
+
+campoEmail.addEventListener("input", function() {
+    document.getElementById("erro-email").textContent = "";
+});
+
+campoCPF.addEventListener("input", function() {
+    document.getElementById("erro-cpf").textContent = "";
+});
+
+campoData.addEventListener("input", function() {
+    document.getElementById("erro-data").textContent = "";
+});
